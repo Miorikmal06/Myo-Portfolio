@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Intro from "@/components/Intro";
 import Grow from "@/components/Grow";
+import Drive from "@/components/Drive";
 import StackGallery from "@/components/StackGallery";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";
@@ -22,6 +23,7 @@ export default function Home() {
         <Intro />
         <StackGallery />
         <Grow />
+        <Drive />
         <Work />
         <Experience />
         <Services />

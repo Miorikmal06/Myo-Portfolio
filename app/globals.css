@@ -746,6 +746,131 @@ button {
 }
 
 /* ─────────────────────────────────────────────
+   Drive-by: line-art coupe crosses the screen with scroll (light)
+   ───────────────────────────────────────────── */
+.drive__pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+.drive__bigtext {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  white-space: nowrap;
+  font-size: clamp(64px, 11vw, 180px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--line-2);
+}
+.drive__road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  /* car height is width / 3; tyres touch down at 96% of it, car top sits 38% above centre */
+  top: calc(50% + min(20vw, 273px) * 0.58);
+  height: 2px;
+  background: var(--ink);
+}
+.drive__road::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--line-2) 0 48px, transparent 48px 96px);
+}
+.car {
+  position: absolute;
+  left: 0;
+  top: calc(50% - min(20vw, 273px) * 0.38);
+  width: min(60vw, 820px);
+  will-change: transform;
+}
+.car__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.car__shell {
+  fill: var(--ink);
+}
+.car__glass {
+  fill: #3a3a38;
+  stroke: #f2f2f0;
+  stroke-width: 1.2;
+}
+.car__line,
+.car__detail {
+  fill: none;
+  stroke: rgba(242, 242, 240, 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.car__detail {
+  fill: var(--ink);
+}
+.car__lamp {
+  stroke: #f2f2f0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.car__badge {
+  font-family: var(--f-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: rgba(242, 242, 240, 0.7);
+}
+.car__tyre {
+  fill: #0d0d0d;
+}
+.car__rim {
+  fill: #2a2a28;
+  stroke: #f2f2f0;
+  stroke-width: 2;
+}
+.car__spoke {
+  stroke: #f2f2f0;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.car__hub {
+  fill: #f2f2f0;
+}
+.car__shadow {
+  fill: rgba(0, 0, 0, 0.16);
+}
+.car__speed line {
+  stroke: var(--line-2);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+@media (max-width: 767.98px) {
+  .car {
+    width: 86vw;
+    top: calc(50% - 28.667vw * 0.38);
+  }
+  .drive__road {
+    top: calc(50% + 28.667vw * 0.58);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive__pin {
+    height: 70svh;
+  }
+  .car {
+    left: 50%;
+    margin-left: calc(min(60vw, 820px) / -2);
+  }
+}
+
+/* ─────────────────────────────────────────────
    Featured projects (light)
    ───────────────────────────────────────────── */
 .work .section {
