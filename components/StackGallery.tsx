@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/motion";
-import { gallery } from "@/data/content";
+import { gallery, galleryLabel } from "@/data/content";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -41,7 +41,8 @@ export default function StackGallery() {
         frames.slice(1).forEach((frame, k) => {
           const prev = frames[k];
           tl.to(frame, { yPercent: 0, duration: 1 }, k)
-            .to(prev, { scale: 0.88, yPercent: -4, filter: "brightness(0.45)", duration: 1 }, k);
+            // the photo on top keeps its colour; the ones it covers fade to grey and dim
+            .to(prev, { scale: 0.88, yPercent: -4, filter: "brightness(0.45) grayscale(1)", duration: 1 }, k);
         });
       });
     }, root);
@@ -51,10 +52,10 @@ export default function StackGallery() {
   if (gallery.length === 0) return null;
 
   return (
-    <section className="stack" ref={root} aria-label="Behind the screen">
+    <section className="stack" ref={root} aria-label={galleryLabel.replace(/[()]/g, "")}>
       <div className="stack__pin">
         <div className="stack__head">
-          <h2 className="intro__label">(Behind the screen)</h2>
+          <h2 className="intro__label">{galleryLabel}</h2>
           <p className="stack__count" aria-hidden="true">
             <span ref={counter}>01</span> / {pad(gallery.length)}
           </p>

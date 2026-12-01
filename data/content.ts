@@ -167,15 +167,17 @@ export const experience: Experience[] = [
 ];
 
 /**
- * "Behind the screen": photos that slide over each other as you scroll.
- * Put new photos in /public/gallery/ and list them here (3 to 6 works best).
- * These first entries are stand-ins until the aesthetic photos are ready.
+ * "Off screen": photos that slide over each other as you scroll.
+ * Files live in /public/gallery/ (3 to 6 works best, portrait shots fit the frame).
  */
+export const galleryLabel = "(Off screen)";
+
 export const gallery = [
-  { src: "/experience/jazro-1.webp", alt: "Mior presenting a lesson at Jazro Academy", caption: "Teaching robotics at Jazro Academy" },
-  { src: "/experience/jazro-2.webp", alt: "Mior guiding students through a coding module", caption: "Kids, robots and code, every weekend" },
-  { src: "/work/nexguard.webp", alt: "NexGuard security dashboard", caption: "NexGuard, my final year project" },
-  { src: "/work/luminara.webp", alt: "Luminara Villa website", caption: "Luminara Villa, live on its own domain" },
+  { src: "/gallery/view-1.webp", alt: "Mountains and grazing horses seen through a train window", caption: "Window seat, always" },
+  { src: "/gallery/view-2.webp", alt: "A rowing boat on a green mountain lake", caption: "Somewhere quiet to think" },
+  { src: "/gallery/view-3.webp", alt: "A café table for two under a stone arch by a canal", caption: "Laptop closed for once" },
+  { src: "/gallery/view-4.webp", alt: "Stone steps down to a cliffside town at sunset", caption: "Chasing golden hour" },
+  { src: "/gallery/view-5.webp", alt: "Hot air balloons rising over desert dunes at dawn", caption: "Worth waking up early for" },
 ];
 
 /** Hovering or tapping a service lights up the tools it uses. */
