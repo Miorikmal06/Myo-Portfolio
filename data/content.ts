@@ -166,6 +166,18 @@ export const experience: Experience[] = [
   },
 ];
 
+/**
+ * "Behind the screen": photos that slide over each other as you scroll.
+ * Put new photos in /public/gallery/ and list them here (3 to 6 works best).
+ * These first entries are stand-ins until the aesthetic photos are ready.
+ */
+export const gallery = [
+  { src: "/experience/jazro-1.webp", alt: "Mior presenting a lesson at Jazro Academy", caption: "Teaching robotics at Jazro Academy" },
+  { src: "/experience/jazro-2.webp", alt: "Mior guiding students through a coding module", caption: "Kids, robots and code, every weekend" },
+  { src: "/work/nexguard.webp", alt: "NexGuard security dashboard", caption: "NexGuard, my final year project" },
+  { src: "/work/luminara.webp", alt: "Luminara Villa website", caption: "Luminara Villa, live on its own domain" },
+];
+
 /** Hovering or tapping a service lights up the tools it uses. */
 export const capabilities = [
   {
