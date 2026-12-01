@@ -12,7 +12,7 @@ export const profile = {
   intro:
     "I design and build landing pages, websites and web systems, and I use data to make them work better for the people using them.",
   about:
-    "I study Computer Technology (Big Data) at TVETMARA. Most of what I know, I learned by shipping things real people use: a spelling game for kids, a food-stall directory for my campus, a landing page for a robotics academy, a booking site for a villa in Kuala Besut, and an AI gate that reads number plates.",
+    "I study Computer Technology (Big Data) at TVETMARA. Most of what I know, I learned by shipping things real people use: a spelling game for kids, a food-stall directory for my campus, a landing page for a robotics academy, a booking site for a villa in Kuala Besut, a workload calculator for a headmasters' association, and an AI gate that reads number plates.",
   socials: {
     github: "https://github.com/Miorikmal06",
     linkedin:
@@ -24,7 +24,7 @@ export const facts = [
   { value: "3.84", label: "Current CGPA" },
   { value: "6", label: "Innovation medals" },
   { value: "2", label: "International golds" },
-  { value: "5", label: "Live projects" },
+  { value: "6", label: "Live projects" },
 ];
 
 /**
@@ -83,6 +83,19 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "JavaScript", "WhatsApp booking", "Google Maps"],
     image: "/work/luminara.webp",
     url: "https://www.luminaravilla-kualabesut.com/",
+  },
+  {
+    id: "jawatan-guru",
+    title: "Analisis Tugas Guru",
+    kind: "Web app",
+    year: "2026",
+    summary: "Teacher workload calculator for a headmasters' association.",
+    detail:
+      "Schools drop in their committee-list PDFs. The app finds every teacher's roles, merges different spellings of the same name, flags duplicate roles, scores each teacher with the association's weightings and exports the result to Excel. It all runs in the browser, so no PDF ever leaves the school's computer.",
+    stack: ["JavaScript", "pdf.js", "HTML", "CSS", "Excel export"],
+    image: "/work/jawatan-guru.webp",
+    url: "https://jawatan-guru.vercel.app/",
+    badge: "Built for Persatuan Guru Besar Seberang Perai Utara",
   },
   {
     id: "jazro",
