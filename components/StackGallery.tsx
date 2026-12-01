@@ -4,45 +4,35 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/motion";
 import { gallery, galleryLabel } from "@/data/content";
 
-const pad = (n: number) => String(n).padStart(2, "0");
+const COLUMNS = 4; // desktop; CSS hides the extra ones on smaller screens
+const PER_COLUMN = 8; // photos repeat so every column stays taller than the screen, even on tall phones
 
 /**
- * Pinned photo stack: while the section is pinned, each scroll step slides the
- * next photo up over the last one, which shrinks and dims behind it.
+ * Full-screen wall of photos. While the section is pinned, odd columns drift up
+ * and even columns drift down, so neighbours slide past each other.
  */
 export default function StackGallery() {
   const root = useRef<HTMLElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const frames = gsap.utils.toArray<HTMLElement>(".stack__frame");
-        if (frames.length < 2) return;
-        gsap.set(frames.slice(1), { yPercent: 115 });
-
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
-            trigger: ".stack__pin",
+            trigger: ".wall",
             start: "top top",
-            end: () => `+=${window.innerHeight * (frames.length - 1) * 0.9}`,
+            end: () => `+=${window.innerHeight * 1.4}`,
             pin: true,
             scrub: 0.6,
             invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const i = Math.min(frames.length, Math.round(self.progress * (frames.length - 1)) + 1);
-              if (counter.current) counter.current.textContent = pad(i);
-            },
           },
         });
-
-        frames.slice(1).forEach((frame, k) => {
-          const prev = frames[k];
-          tl.to(frame, { yPercent: 0, duration: 1 }, k)
-            // the photo on top keeps its colour; the ones it covers fade to grey and dim
-            .to(prev, { scale: 0.88, yPercent: -4, filter: "brightness(0.45) grayscale(1)", duration: 1 }, k);
+        gsap.utils.toArray<HTMLElement>(".wall__col").forEach((col, i) => {
+          // up-columns start high and rise; down-columns start low and sink
+          const up = i % 2 === 0;
+          tl.fromTo(col, { yPercent: up ? 0 : -38 }, { yPercent: up ? -38 : 0 }, 0);
         });
       });
     }, root);
@@ -51,24 +41,35 @@ export default function StackGallery() {
 
   if (gallery.length === 0) return null;
 
+  // Offset each column by one photo. Down-columns start shifted up by about
+  // three photos, so with offsets 0,1,2,3 the photos side by side never match,
+  // at the start or the end of the movement.
+  const columns = Array.from({ length: COLUMNS }, (_, c) =>
+    Array.from({ length: PER_COLUMN }, (_, k) => gallery[(c + k) % gallery.length])
+  );
+
   return (
-    <section className="stack" ref={root} aria-label={galleryLabel.replace(/[()]/g, "")}>
-      <div className="stack__pin">
-        <div className="stack__head">
-          <h2 className="intro__label">{galleryLabel}</h2>
-          <p className="stack__count" aria-hidden="true">
-            <span ref={counter}>01</span> / {pad(gallery.length)}
-          </p>
-        </div>
-        <div className="stack__frames">
-          {gallery.map((g, i) => (
-            <figure className="stack__frame" key={g.src} style={{ zIndex: i + 1 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={g.src} alt={g.alt} loading="lazy" />
-              <figcaption>{g.caption}</figcaption>
-            </figure>
+    <section ref={root} aria-label={galleryLabel.replace(/[()]/g, "")}>
+      <div className="wall">
+        <div className="wall__grid">
+          {columns.map((col, c) => (
+            <div className={`wall__col wall__col--${c + 1}`} key={c}>
+              {col.map((g, k) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={k}
+                  src={g.src}
+                  // only the first copy of each photo is announced; repeats are decoration
+                  alt={c === 0 && k < gallery.length ? g.alt : ""}
+                  aria-hidden={!(c === 0 && k < gallery.length)}
+                  loading="lazy"
+                  className="wall__img"
+                />
+              ))}
+            </div>
           ))}
         </div>
+        <h2 className="wall__label">{galleryLabel}</h2>
       </div>
     </section>
   );
