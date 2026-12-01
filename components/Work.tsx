@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/motion";
 import { projects, type Project } from "@/data/content";
 
-function Card({ p, wide }: { p: Project; wide: boolean }) {
+function Card({ p, wide, full }: { p: Project; wide: boolean; full: boolean }) {
   const media = (
     <span className="card__media">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -22,7 +22,7 @@ function Card({ p, wide }: { p: Project; wide: boolean }) {
   );
 
   return (
-    <li className={`card ${wide ? "card--wide" : ""}`}>
+    <li className={`card ${wide ? "card--wide" : ""} ${full ? "card--full" : ""}`}>
       {p.url ? (
         <a className="card__link" href={p.url} target="_blank" rel="noopener noreferrer" data-cursor="view">
           {media}
@@ -70,7 +70,13 @@ export default function Work() {
         <h2 className="bigtitle">Featured projects</h2>
         <ul className="cards">
           {projects.map((p, i) => (
-            <Card key={p.id} p={p} wide={i % 4 === 0 || i % 4 === 3} />
+            <Card
+              key={p.id}
+              p={p}
+              wide={i % 4 === 0 || i % 4 === 3}
+              // an odd card out on the last row takes the full width instead of leaving a gap
+              full={projects.length % 2 === 1 && i === projects.length - 1}
+            />
           ))}
         </ul>
       </div>

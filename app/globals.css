@@ -674,6 +674,12 @@ button {
 .card--wide {
   grid-column: span 7;
 }
+.card--full {
+  grid-column: 1 / -1;
+}
+.card--full .card__media {
+  aspect-ratio: 21 / 9;
+}
 .card__link {
   display: flex;
   flex-direction: column;

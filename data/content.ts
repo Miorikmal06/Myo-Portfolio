@@ -12,7 +12,7 @@ export const profile = {
   intro:
     "I design and build landing pages, websites and web systems, and I use data to make them work better for the people using them.",
   about:
-    "I study Computer Technology (Big Data) at TVETMARA. Most of what I know, I learned by shipping things real people use: a spelling game for kids, a food-stall directory for my campus, a landing page for a robotics academy, and an AI gate that reads number plates.",
+    "I study Computer Technology (Big Data) at TVETMARA. Most of what I know, I learned by shipping things real people use: a spelling game for kids, a food-stall directory for my campus, a landing page for a robotics academy, a booking site for a villa in Kuala Besut, and an AI gate that reads number plates.",
   socials: {
     github: "https://github.com/Miorikmal06",
     linkedin:
@@ -24,7 +24,7 @@ export const facts = [
   { value: "3.84", label: "Current CGPA" },
   { value: "6", label: "Innovation medals" },
   { value: "2", label: "International golds" },
-  { value: "4", label: "Live projects" },
+  { value: "5", label: "Live projects" },
 ];
 
 /**
@@ -71,6 +71,18 @@ export const projects: Project[] = [
     stack: ["Python", "Flask", "YOLO", "EasyOCR", "Supabase", "Raspberry Pi", "Telegram API"],
     image: "/work/nexguard.webp",
     badge: "Final year project, iDEA'26 bronze",
+  },
+  {
+    id: "luminara",
+    title: "Luminara Villa",
+    kind: "Website",
+    year: "2026",
+    summary: "Booking website for a villa near Kuala Besut Jetty.",
+    detail:
+      "Guests pick dates and guests, compare rooms and packages, browse the gallery and reviews, then book straight through WhatsApp. Live on its own domain, with a map to the jetty and answers to common questions.",
+    stack: ["HTML", "CSS", "JavaScript", "WhatsApp booking", "Google Maps"],
+    image: "/work/luminara.webp",
+    url: "https://www.luminaravilla-kualabesut.com/",
   },
   {
     id: "jazro",
