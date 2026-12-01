@@ -770,8 +770,7 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  /* car height is width / 3; tyres touch down at 96% of it, car top sits 38% above centre */
-  top: calc(50% + min(20vw, 273px) * 0.58);
+  top: 74%;
   height: 2px;
   background: var(--ink);
 }
@@ -784,80 +783,50 @@ button {
   height: 3px;
   background: repeating-linear-gradient(90deg, var(--line-2) 0 48px, transparent 48px 96px);
 }
+/* photo is 736x390; the front lip and tyre sit at the bottom edge */
 .car {
   position: absolute;
   left: 0;
-  top: calc(50% - min(20vw, 273px) * 0.38);
-  width: min(60vw, 820px);
+  top: calc(74% - min(58vw, 820px) * 0.53 * 0.99);
+  width: min(58vw, 820px);
+  transform-origin: 50% 99%;
   will-change: transform;
 }
-.car__svg {
+.car__photo {
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.28));
 }
-.car__shell {
-  fill: var(--ink);
+/* speed lines trail on the right, behind a car heading left */
+.car__speed {
+  position: absolute;
+  left: 88%;
+  top: 40%;
+  width: 40%;
+  display: grid;
+  gap: 14px;
 }
-.car__glass {
-  fill: #3a3a38;
-  stroke: #f2f2f0;
-  stroke-width: 1.2;
+.car__speed i {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--line-2), transparent);
 }
-.car__line,
-.car__detail {
-  fill: none;
-  stroke: rgba(242, 242, 240, 0.55);
-  stroke-width: 1.4;
-  stroke-linecap: round;
+.car__speed i:nth-child(2) {
+  width: 70%;
+  margin-left: 12%;
 }
-.car__detail {
-  fill: var(--ink);
-}
-.car__lamp {
-  stroke: #f2f2f0;
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.car__badge {
-  font-family: var(--f-sans);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  fill: rgba(242, 242, 240, 0.7);
-}
-.car__tyre {
-  fill: #0d0d0d;
-}
-.car__rim {
-  fill: #2a2a28;
-  stroke: #f2f2f0;
-  stroke-width: 2;
-}
-.car__spoke {
-  stroke: #f2f2f0;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-.car__hub {
-  fill: #f2f2f0;
-}
-.car__shadow {
-  fill: rgba(0, 0, 0, 0.16);
-}
-.car__speed line {
-  stroke: var(--line-2);
-  stroke-width: 2.5;
-  stroke-linecap: round;
+.car__speed i:nth-child(3) {
+  width: 85%;
 }
 @media (max-width: 767.98px) {
   .car {
-    width: 86vw;
-    top: calc(50% - 28.667vw * 0.38);
+    width: 88vw;
+    top: calc(70% - 88vw * 0.53 * 0.99);
   }
   .drive__road {
-    top: calc(50% + 28.667vw * 0.58);
+    top: 70%;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -866,7 +835,7 @@ button {
   }
   .car {
     left: 50%;
-    margin-left: calc(min(60vw, 820px) / -2);
+    margin-left: calc(min(58vw, 820px) / -2);
   }
 }
 
