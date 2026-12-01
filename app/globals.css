@@ -366,6 +366,15 @@ button {
   object-fit: cover;
   filter: brightness(1);
 }
+/* code x-ray, drawn under the accessories and the face hotspot */
+.portrait__code {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .acc {
   position: absolute;
   z-index: 2;

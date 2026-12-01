@@ -4,12 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/motion";
 import { face } from "@/data/content";
 import { ACCESSORIES } from "./accessories";
+import CodeLayer from "./CodeLayer";
 
 const HELMET = 0; // index of the racing helmet in ACCESSORIES
 
 /**
- * Portrait with a playful layer. Hovering the head puts the racing helmet on;
- * clicking (or tapping again on a phone) swaps in a random other accessory.
+ * Portrait with two playful layers. Moving the pointer over the person reveals
+ * scrolling code (CodeLayer). Clicking the face puts the racing helmet on, and
+ * each click after that swaps in a random other accessory.
  */
 export default function FacePlay({
   src,
@@ -80,6 +82,7 @@ export default function FacePlay({
     <figure className="portrait" style={{ aspectRatio: `${width} / ${height}` }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="portrait__img" src={src} alt={alt} width={width} height={height} fetchPriority="high" />
+      <CodeLayer maskSrc="/me-mask.png" />
 
       {a && p && (
         <div
@@ -105,9 +108,8 @@ export default function FacePlay({
         }}
         data-cursor="face"
         aria-label="Put on the racing helmet, press again for another accessory"
-        onPointerEnter={(e) => e.pointerType === "mouse" && show(HELMET)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
         onClick={() => (current === null ? show(HELMET) : randomOther(current))}
+        onKeyDown={(e) => e.key === "Escape" && hide()}
       />
 
       <figcaption className="portrait__hint" aria-live="polite">
@@ -117,9 +119,9 @@ export default function FacePlay({
             {finePointer ? ", click for another" : ", tap for another"}
           </>
         ) : finePointer ? (
-          "Hover to suit up"
+          "Hover to see the code, click my face to suit up"
         ) : (
-          "Tap to suit up"
+          "Tap me"
         )}
       </figcaption>
     </figure>
