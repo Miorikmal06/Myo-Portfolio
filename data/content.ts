@@ -56,6 +56,8 @@ export type Project = {
   stack: string[];
   image: string;
   url?: string;
+  /** shown instead of "Visit site" when there is no public link */
+  privateNote?: string;
   badge?: string;
 };
 
@@ -94,7 +96,8 @@ export const projects: Project[] = [
       "Schools drop in their committee-list PDFs. The app finds every teacher's roles, merges different spellings of the same name, flags duplicate roles, scores each teacher with the association's weightings and exports the result to Excel. It all runs in the browser, so no PDF ever leaves the school's computer.",
     stack: ["JavaScript", "pdf.js", "HTML", "CSS", "Excel export"],
     image: "/work/jawatan-guru.webp",
-    url: "https://jawatan-guru.vercel.app/",
+    // no public link: the system handles teachers' personal data
+    privateNote: "Private system, access for the association only",
     badge: "Built for Persatuan Guru Besar Seberang Perai Utara",
   },
   {

@@ -17,7 +17,9 @@ function Card({ p, wide, full }: { p: Project; wide: boolean; full: boolean }) {
       <span className="card__kind">
         {p.kind}, {p.year}
       </span>
-      <span className="card__cta">{p.url ? "Visit site" : "On-site system"}</span>
+      <span className={`card__cta ${p.url ? "" : "card__cta--private"}`}>
+        {p.url ? "Visit site" : (p.privateNote ?? "On-site system")}
+      </span>
     </span>
   );
 

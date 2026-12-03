@@ -818,6 +818,12 @@ button {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+/* no link to follow: plain text, no underline */
+.card__cta--private {
+  text-decoration: none;
+  text-align: right;
+  max-width: 22ch;
+}
 .card__summary {
   font-size: 15px;
   color: var(--muted);
